@@ -415,6 +415,7 @@ $env:HW_REVIEW_SAMPLE_ROOT = "D:\Document\AI创新应用大赛\硬件测试报�
 | `llm_model` | 空 | 如 `deepseek-v4-flash` |
 | `llm_timeout_seconds` | `180` | 单次调用超时 |
 | `llm_max_tokens` | `4096` | 必须容得下推理模型的思维链 |
+| `llm_disable_thinking` | `false` | 可选：请求里带 `thinking: {"type": "disabled"}`，关闭推理模型思维链 |
 | `llm_max_evidence_lines` | `12000` | 超过则整批转人工，**不截断** |
 | `llm_scope` | `all` | `all` = 全部启用检查项（默认）；`semantic_only` = 只补位引擎弃权的规则 |
 
@@ -478,6 +479,12 @@ $env:HW_REVIEW_SAMPLE_ROOT = "D:\Document\AI创新应用大赛\硬件测试报�
   `NEEDS_REVIEW` 并记录 `LLM_*` 依据码，**永不**变成「符合」。
 - 证据行数超上限时整批转人工，**不截断** —— 截断会让判定无法核验。
 - 单条规则最多收录 **50** 个证据位置，超出时在 `basis_text` 中注明省略数量。
+
+> 推理型供应商（如 DeepSeek 的 `deepseek-flash` / `deepseek-v4-pro`）遇到长证据时会把
+> `max_tokens` 全部耗在思维链上，`content` 返回空或被截断。这种情形可设
+> `HW_REVIEW_LLM_DISABLE_THINKING=true`，请求体会附带 `thinking: {"type": "disabled"}`：
+> 同一份 8798 行证据实测，开启思考 35.6 s / `finish=length` / JSON 截断，
+> 关闭思考 9.6 s / `finish=stop` / 21 条判定完整返回。该开关默认关闭，不影响其他供应商。
 
 > `ENABLED=true` 时启动日志会**显式警告报告文本将外发**。
 > PRD **OQ-06** 要求的信息安全与留存签署仍是上线前置条件，可签署材料见

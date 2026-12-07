@@ -42,6 +42,11 @@ _DEFAULT_LLM_TIMEOUT_SECONDS = 180
 # The provider is a reasoning model: a small budget is consumed entirely by the
 # chain of thought and `content` comes back empty (reproduced 2026-09-20).
 _DEFAULT_LLM_MAX_TOKENS = 4096
+# Some providers' deepseek-style models accept a per-request thinking switch.
+# With long evidence the chain of thought otherwise consumes the whole budget and
+# `content` comes back empty or truncated; disabling thinking keeps the JSON
+# answer deterministic (verified 2026-12-03 against api.deepseek.com).
+_DEFAULT_LLM_DISABLE_THINKING = False
 # The largest frozen sample normalizes to ~83k characters, so this is a guard
 # against pathological inputs rather than a routine limit. Exceeding it degrades
 # the semantic rules; the evidence is never truncated.
@@ -102,6 +107,7 @@ class Settings:
     llm_model: str = _DEFAULT_LLM_MODEL
     llm_timeout_seconds: int = _DEFAULT_LLM_TIMEOUT_SECONDS
     llm_max_tokens: int = _DEFAULT_LLM_MAX_TOKENS
+    llm_disable_thinking: bool = _DEFAULT_LLM_DISABLE_THINKING
     llm_max_evidence_lines: int = _DEFAULT_LLM_MAX_EVIDENCE_LINES
     llm_scope: str = _DEFAULT_LLM_SCOPE
     environment: str = _DEFAULT_ENVIRONMENT
@@ -292,6 +298,9 @@ def get_settings() -> Settings:
             "LLM_TIMEOUT_SECONDS", _DEFAULT_LLM_TIMEOUT_SECONDS
         ),
         llm_max_tokens=_positive_int("LLM_MAX_TOKENS", _DEFAULT_LLM_MAX_TOKENS),
+        llm_disable_thinking=_flag(
+            "LLM_DISABLE_THINKING", _DEFAULT_LLM_DISABLE_THINKING
+        ),
         llm_max_evidence_lines=_positive_int(
             "LLM_MAX_EVIDENCE_LINES", _DEFAULT_LLM_MAX_EVIDENCE_LINES
         ),

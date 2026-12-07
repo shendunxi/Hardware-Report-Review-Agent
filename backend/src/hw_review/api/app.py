@@ -101,6 +101,7 @@ def _semantic_judge(settings: Settings):
         timeout_seconds=settings.llm_timeout_seconds,
         max_tokens=settings.llm_max_tokens,
         max_evidence_lines=settings.llm_max_evidence_lines,
+        disable_thinking=settings.llm_disable_thinking,
     )
     _LOGGER.warning(
         "semantic judgement ENABLED: report text will be sent to %s (model %s)",

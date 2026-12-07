@@ -253,6 +253,7 @@ class OpenAiCompatSemanticJudge:
         timeout_seconds: int = 180,
         max_tokens: int = 4096,
         max_evidence_lines: int = 12_000,
+        disable_thinking: bool = False,
         opener: _Opener | None = None,
     ) -> None:
         if not base_url.strip() or not model.strip() or not api_key.strip():
@@ -265,8 +266,12 @@ class OpenAiCompatSemanticJudge:
         self._timeout_seconds = timeout_seconds
         self._max_tokens = max_tokens
         self._max_evidence_lines = max_evidence_lines
+        self._disable_thinking = disable_thinking
         self._opener = opener or _default_opener
-        self.engine_version = f"openai-compat-{self._model}-{PROMPT_VERSION}"
+        self.engine_version = (
+            f"openai-compat-{self._model}-{PROMPT_VERSION}"
+            + ("-nothink" if disable_thinking else "")
+        )
 
     # ------------------------------------------------------------------ public
 
@@ -325,6 +330,8 @@ class OpenAiCompatSemanticJudge:
                 {"role": "user", "content": _render_user_prompt(request)},
             ],
         }
+        if self._disable_thinking:
+            body["thinking"] = {"type": "disabled"}
         http_request = urllib.request.Request(
             self._endpoint,
             data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
