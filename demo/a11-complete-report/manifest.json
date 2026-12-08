@@ -1,0 +1,47 @@
+[
+  {
+    "evidence_kinds": [
+      "JIRA_RECORD"
+    ]
+  },
+  {
+    "evidence_kinds": [
+      "PREVIOUS_STAGE_REPORT"
+    ]
+  },
+  {
+    "evidence_kinds": [
+      "POWER_RECORD"
+    ]
+  },
+  {
+    "evidence_kinds": [
+      "REQUIREMENT_OR_CASE_MAPPING"
+    ]
+  },
+  {
+    "evidence_kinds": [
+      "PAPER_RECORD"
+    ]
+  },
+  {
+    "evidence_kinds": [
+      "EMC_REPORT"
+    ]
+  },
+  {
+    "evidence_kinds": [
+      "TEMPERATURE_RECORD"
+    ]
+  },
+  {
+    "evidence_kinds": [
+      "AUTOMATION_RECORD"
+    ]
+  },
+  {
+    "evidence_kinds": [
+      "PUBLISHED_CRITERIA"
+    ]
+  }
+]
